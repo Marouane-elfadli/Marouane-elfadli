@@ -12,13 +12,13 @@
   <img src="https://img.shields.io/badge/Open%20to-PFE%202027-7C3AED?style=for-the-badge" alt="Open to PFE 2027" />
   <img src="https://komarev.com/ghpvc/?username=Marouane-elfadli&style=for-the-badge&color=blueviolet" alt="Profile views" />
 </p>
-🚀 About Me
-🎓 Software engineering  interested in AI, Data Science, and software development.
-🤖 Building projects involving machine learning, computer vision, automation, and data analysis.
-🌍 Contributing bug fixes and improvements to open-source projects.
-🧩 I enjoy debugging, learning unfamiliar codebases, writing tests, and collaborating with maintainers.
-🎯 Looking for a PFE / end-of-studies internship for 2027 in AI, Data, or Software Engineering.
-🛠️ Tech Stack
+ About Me
+ Software engineering  interested in AI, Data Science, and software development.
+ Building projects involving machine learning, computer vision, automation, and data analysis.
+ Contributing bug fixes and improvements to open-source projects.
+ I enjoy debugging, learning unfamiliar codebases, writing tests, and collaborating with maintainers.
+ Looking for a PFE / end-of-studies internship for 2027 in AI, Data, or Software Engineering.
+ Tech Stack
 <p align="center">
   <img src="https://skillicons.dev/icons?i=python,cs,dotnet,js,html,css,git,github,r,vscode" alt="Technologies" />
 </p>
