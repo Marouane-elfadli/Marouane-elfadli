@@ -49,19 +49,6 @@ I'm a master's student in Data Science and Engineering at Mohammed V University 
 
 <br>
 
-<p align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="./assets/calendar-phone.svg">
-    <img src="./assets/calendar.svg" width="100%" alt="262 contributions in the last year, shown as a calendar">
-  </picture>
-</p>
-
-<!-- calendar:start -->
-262 public contributions between 21 December 2025 and 23 December 2026, 240 of them in the last 90 days.
-<!-- calendar:end -->
-
-<br>
-
 <h3><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/title-experience-dark.svg"><img src="./assets/title-experience-light.svg" alt="Experience"></picture></h3>
 
 **Oriigami**, full-stack development and data intern, July to September 2026
