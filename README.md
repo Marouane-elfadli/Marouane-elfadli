@@ -49,6 +49,15 @@ I'm a master's student in Data Science and Engineering at Mohammed V University 
 
 <br>
 
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/pattern-phone.svg">
+    <img src="./assets/pattern.svg" width="100%" alt="Scattered points of gold light settle into a pattern of eight-pointed stars, like Moroccan tilework.">
+  </picture>
+</p>
+
+<br>
+
 <h3><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/title-experience-dark.svg"><img src="./assets/title-experience-light.svg" alt="Experience"></picture></h3>
 
 **Oriigami**, full-stack development and data intern, July to September 2026
