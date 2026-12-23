@@ -95,10 +95,10 @@ A Python script that profiles a CSV file: statistics, missing values, charts and
 <h3><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/title-contact-dark.svg"><img src="./assets/title-contact-light.svg" alt="Contact"></picture></h3>
 
 <p align="center">
-  <a href="mailto:marouane.fadli.profil@gmail.com"><picture>
+  <picture>
     <source media="(max-width: 600px)" srcset="./assets/closing-phone.svg">
-    <img src="./assets/closing.svg" width="100%" alt="Open to a six-month internship from February 2027. Write to me.">
-  </picture></a>
+    <img src="./assets/closing.svg" width="100%" alt="Thank you for stopping by.">
+  </picture>
 </p>
 
 <p align="center">
