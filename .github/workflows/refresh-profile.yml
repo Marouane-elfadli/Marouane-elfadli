@@ -1,0 +1,37 @@
+# Refreshes the merged pull requests of the profile by itself: the ring and the line of text under it.
+# It uses only the default token of this repository, one official action, and Python, which is already on the runner.
+# To switch it off: Actions > Refresh profile > Disable workflow, or delete this file.
+name: Refresh profile
+
+on:
+  schedule:
+    - cron: '23 */3 * * *'     # every three hours
+  workflow_dispatch:           # and a "Run workflow" button
+  push:                        # and once when the robot itself changes
+    paths: [source/refresh.py, .github/workflows/refresh-profile.yml]
+
+permissions:
+  contents: write              # only to save README.md and assets/ in this repository
+
+concurrency:
+  group: refresh-profile
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, official action
+      - name: Rebuild the numbers
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 source/refresh.py
+      - name: Save, only if something changed
+        run: |
+          git add README.md assets/merged.svg assets/merged-phone.svg
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh profile numbers"
+          git push || (git pull --rebase && git push)
