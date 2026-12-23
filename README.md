@@ -27,7 +27,7 @@ I'm a master's student in Data Science and Engineering at Mohammed V University 
 </p>
 
 <!-- merged:start -->
-**21 pull requests merged** in 6 projects as of 23 December 2026. [See the live list on GitHub](https://github.com/search?q=author%3AMarouane-elfadli+type%3Apr+is%3Amerged&type=pullrequests).
+**21 pull requests merged** in 6 projects as of December 2026. [See the live list on GitHub](https://github.com/search?q=author%3AMarouane-elfadli+type%3Apr+is%3Amerged&type=pullrequests).
 <!-- merged:end -->
 
 **ClickHouse**
