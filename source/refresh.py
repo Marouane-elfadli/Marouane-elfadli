@@ -153,7 +153,8 @@ def merged_svg(data, phone=False):
         css.append(f'.r{i}{{animation:r{i} {T}s linear infinite}}@keyframes r{i}{{0%,{n(p0, 2)}%{{opacity:0}}{n(p0 + 2.5, 2)}%,{n(max(p1, p0 + 2.6), 2)}%{{opacity:1}}'
                    f'{n(min(p1 + 7, 99.6), 2)}%,100%{{opacity:0}}}}')
         y = top + i * pitch
-        line = outline(name, left, y, size, 'display') + outline(str(count), right, y, size * 1.04, 'digits', 'end')
+        fit = min(1, (right - left - width(str(count), size * 1.04, 'digits') - 24) / width(name, size, 'display'))   # a very long name gets smaller
+        line = outline(name, left, y, size * fit, 'display') + outline(str(count), right, y, size * 1.04, 'digits', 'end')
         index.append(f'<path fill="{CHAMPAGNE}" stroke="{CHAMPAGNE}" stroke-width="1.3" d="{line}"/><path class="r r{i}" fill="{WHITE}" stroke="{WHITE}" stroke-width="1.3" d="{line}"/>')
         if i < len(rows) - 1:
             ly = n(y + pitch / 2 - size * .32)
