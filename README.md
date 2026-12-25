@@ -54,7 +54,7 @@ I'm a master's student in Data Science and Engineering at Mohammed V University 
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/snake-phone.svg">
-    <img src="./assets/snake.svg" width="100%" alt="270 contributions in the last year, shown as a calendar. A gold snake eats the active days, then lights them again.">
+    <img src="./assets/snake.svg" width="100%" alt="272 contributions in the last year, shown as a calendar. A gold snake eats the active days, then lights them again.">
   </picture>
 </p>
 
