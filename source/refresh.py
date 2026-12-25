@@ -5,9 +5,10 @@
 
 It looks for README.md and assets/ in the folder above this one. The merged pull requests and the calendar with the
 snake are two separate parts: if GitHub cannot be read, or a page has changed so that the data looks wrong, that part
-keeps its old files and the other one is still refreshed.
+keeps its old files and the other one is still refreshed. Files are written only if a number has changed, and then all
+of them, so that a new merge also brings the calendar up to date. A new day or month alone changes nothing.
 """
-import datetime as dt, json, math, os, re, sys, time, urllib.parse, urllib.request
+import datetime as dt, hashlib, json, math, os, re, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -204,7 +205,22 @@ def ask_calendar():
         raise ValueError('the calendar page does not have each day up to today once')
     if not total or sum(d[2] for d in days) != total or any((d[1] > 0) != (d[2] > 0) for d in days):
         raise ValueError(f'the days of the calendar do not match its total of {total}')
+    if (days[-1][0], total) < shown():                                        # the page comes from several caches, and some are late
+        raise ValueError(f'GitHub gave an older copy: {total} up to {days[-1][0]}, the README already shows {shown()[1]} up to {shown()[0]}')
     return {'total': total, 'days': days}
+
+
+def shown():
+    """The last day and the total of the calendar that the README shows now."""
+    old = ASSETS / 'snake.svg'
+    m = re.search(r'<title>([\d,]+) .*?</title><desc>.*? up to ([\d-]+)', old.read_text(encoding='utf-8')) if old.exists() else None
+    return (m[2], int(m[1].replace(',', ''))) if m else ('', 0)
+
+
+def key_of(cal):
+    """Changes with the contributions and with this file, but not when only a day has passed."""
+    facts = [cal['total'], [d for d in cal['days'] if d[1]], Path(__file__).read_text(encoding='utf-8'), GLYPHS]
+    return hashlib.sha256(json.dumps(facts, sort_keys=True).encode()).hexdigest()[:16]
 
 
 def rows_of(columns, wave):
@@ -380,7 +396,7 @@ def snake_svg(cal, phone=False):
             if min(nxt - col, room) * P > width(f'{d:%b}', small) + 12: words.append(outline(f'{d:%b}', x - S / 2, y - S / 2 - (18 if phone else 16), small))
     base = H - (34 if phone else 36); lx = spot(weeks - 1, 0)[0] + S / 2 - width('More', small); box = lx - 14 - 5 * P + (P - S)
     left = spot(0 if not phone else pad and show - pad, 0)[0] - S / 2
-    words += [outline('More', lx, base, small), outline('Less', box - 14, base, small, 'text', 'end'), outline(('To ' if phone else 'The last 12 months, up to ') + f'{last_day.day} ' + format(last_day, '%b %Y' if phone else '%B %Y'), left, base, small)]
+    words += [outline('More', lx, base, small), outline('Less', box - 14, base, small, 'text', 'end'), outline(('To ' if phone else 'The 12 months up to ') + f'{last_day.day} ' + format(last_day, '%b %Y' if phone else '%B %Y'), left, base, small)]
     scale = ''.join(f'<path fill="{LEVELS[l]}" d="{square(box + l * P + S / 2, base - small * .34)}"/>' for l in range(5))
 
     css = (f'.d,.f{{transform-box:fill-box;transform-origin:center}}.d{{animation:{T:.3f}s cubic-bezier(.23,1,.32,1) infinite both}}'
@@ -389,7 +405,7 @@ def snake_svg(cal, phone=False):
            f'.c{{animation:c {T:.3f}s ease-in-out infinite}}@keyframes c{{0%,100%{{opacity:1}}{pc(clock[out] + 1.5)},{pc(clock[home])}{{opacity:.4}}}}'
            f'.g{{animation:g 3.7s linear infinite}}@keyframes g{{0%,86%{{opacity:0;transform:scaleX(.55)}}88%,91%{{opacity:1;transform:none}}92.5%{{opacity:1;transform:scaleX(.7)}}94%,97%{{opacity:1;transform:none}}100%{{opacity:0;transform:scaleX(.55)}}}}'
            + ''.join(css))
-    defs = (HALO + f'<radialGradient id="glow"><stop offset=".5" stop-color="#8a6c38" stop-opacity=".34"/><stop offset=".7" stop-color="#8a6c38" stop-opacity=".12"/><stop offset="1" stop-color="#8a6c38" stop-opacity="0"/></radialGradient>'
+    defs = (f'<!-- key {key_of(cal)} -->{HALO}<radialGradient id="glow"><stop offset=".5" stop-color="#8a6c38" stop-opacity=".34"/><stop offset=".7" stop-color="#8a6c38" stop-opacity=".12"/><stop offset="1" stop-color="#8a6c38" stop-opacity="0"/></radialGradient>'
             f'<linearGradient id="face"><stop stop-color="#ffe2a6"/><stop offset="1" stop-color="#fffaf0"/></linearGradient>')
     words_in = txt(count, cx, cy + big * .22, big, IVORY, 'digits', 'middle') + txt('contributions', cx, cy + big * .22 + small * 1.5, small * .94, CHAMPAGNE, 'text', 'middle')
     drawing = (f'<rect width="{W}" height="{H}" fill="{PANEL}"/><circle class="c" cx="{cx}" cy="{cy}" r="{n(R * 1.62)}" fill="url(#glow)"/>'
@@ -427,8 +443,14 @@ def calendar_part(readme, cal):
 
 
 # ---------------------------------------------------------------- everything is made first and written at the end
+def news(path, text):
+    """True if the file would say something new. The month in README.md and the last day of the calendar do not count."""
+    says = lambda t: (re.search(r'<!-- key \w+ -->', t) or [re.sub(r' as of \w+ \d{4}', '', t)])[0]
+    return not path.exists() or says(path.read_text(encoding='utf-8')) != says(text)
+
+
 def main(offline):
-    readme, files, problems = (ROOT / 'README.md').read_text(encoding='utf-8'), {}, []
+    readme, files, copies, problems = (ROOT / 'README.md').read_text(encoding='utf-8'), {}, {}, []
     for title, file, fetch, part in (('merged pull requests', 'merged.json', fetch_merged, merged_part), ('calendar', 'calendar.json', fetch_calendar, calendar_part)):
         try:
             data = json.loads((DATA / file).read_text(encoding='utf-8')) if offline else fetch()
@@ -436,11 +458,15 @@ def main(offline):
         except (Exception, SystemExit) as e:                                  # whatever GitHub sends, the old files of this part stay
             problems.append(f'The {title} could not be refreshed, the old version stays. {type(e).__name__}: {" ".join(str(e).split())}')
             continue
-        files |= {ASSETS / name: text for name, text in pictures.items()} | {DATA / file: json.dumps(data, indent=1 if file == 'merged.json' else None)}
+        files |= {ASSETS / name: text for name, text in pictures.items()}
+        copies[DATA / file] = json.dumps(data, indent=1 if file == 'merged.json' else None)
         print(f'{title}: {data["total"]}')
     if len(problems) == 2:
         raise SystemExit('Nothing was changed.\n' + '\n'.join(problems))
-    for path, text in (files | {ROOT / 'README.md': readme}).items():
+    files[ROOT / 'README.md'] = readme
+    if not any(news(path, text) for path, text in files.items()):
+        print('No new number: the README and its pictures stay as they are.'); files = {}
+    for path, text in (files | copies).items():
         path.parent.mkdir(exist_ok=True)
         path.write_text(text, encoding='utf-8', newline='\n')
     for p in problems:
