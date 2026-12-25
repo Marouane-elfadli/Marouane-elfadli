@@ -5,7 +5,7 @@ name: Refresh profile
 
 on:
   schedule:
-    - cron: '23 */3 * * *'     # every three hours
+    - cron: '23 * * * *'       # every hour; GitHub often starts it later, or skips a turn
   workflow_dispatch:           # and a "Run workflow" button
   push:                        # and once when the robot itself changes
     paths: [source/refresh.py, .github/workflows/refresh-profile.yml]
@@ -23,6 +23,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, official action
+        with:
+          ref: main            # the newest state, also when this run had to wait for another one
       - name: Rebuild the numbers
         env:
           GITHUB_TOKEN: ${{ github.token }}
