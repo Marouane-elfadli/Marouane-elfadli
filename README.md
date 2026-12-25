@@ -49,6 +49,17 @@ I'm a master's student in Data Science and Engineering at Mohammed V University 
 
 <br>
 
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/title-year-dark.svg"><img src="./assets/title-year-light.svg" alt="My year on GitHub"></picture></h3>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/snake-phone.svg">
+    <img src="./assets/snake.svg" width="100%" alt="270 contributions in the last year, shown as a calendar. A gold snake eats the active days, then lights them again.">
+  </picture>
+</p>
+
+<br>
+
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/pattern-phone.svg">
