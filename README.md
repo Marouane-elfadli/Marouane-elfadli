@@ -81,10 +81,23 @@ A Python script that profiles a CSV file: statistics, missing values, charts and
 
 <h3><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/title-skills-dark.svg"><img src="./assets/title-skills-light.svg" alt="What I work with"></picture></h3>
 
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/skills-phone.svg">
+    <img src="./assets/skills.svg" width="100%" alt="Languages: Python (my strongest), SQL, C++, C#, TypeScript, Java. Machine learning: PyTorch, Scikit-learn, computer vision. Data: PostgreSQL, PySpark, ETL. I speak: Arabic, French, English.">
+  </picture>
+</p>
+
+<details>
+<summary>The same list as text</summary>
+<br>
+
 **Languages:** Python (my strongest), SQL, C++, C#, TypeScript, Java<br>
 **Machine learning:** PyTorch, Scikit-learn, computer vision<br>
 **Data:** PostgreSQL, PySpark, ETL<br>
 **I speak:** Arabic, French, English
+
+</details>
 
 <br>
 
