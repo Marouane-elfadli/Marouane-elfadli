@@ -292,7 +292,7 @@ def snake_way(active, phone, blocks, show, pad, spot, ring, P):
         soft = lambda i: (tight + 1.1 * min(1, max(0, gap[i] - 12) / 48)) * 12
         pts = even(ring1 + soften(free, soft)[1:] + ring2[1:], step)            # softer is shorter: the distances are made equal again
         close = min(math.dist(pts[i], pts[j]) for i in range(0, len(pts), 3) for j in range(i + 27, min(i + body, len(pts)), 3)) / P
-        reach = {d: min(range(len(ring1), len(pts) - len(ring2)), key=lambda i: math.dist(pts[i], spot(*d))) for d in days}
+        reach = {d: min(range(len(ring1), len(pts) - len(ring2)), key=lambda i: round(math.dist(pts[i], spot(*d)), 2)) for d in days}
         miss = max(math.dist(pts[i], spot(*d)) for d, i in reach.items()) / P
         if close > .8 and miss < .56: return pts, reach, body, len(ring1), len(pts) - len(ring2), (close, miss, tight)
     raise ValueError(f'no clean way for the snake (closest {close:.2f}, farthest day {miss:.2f})')
@@ -329,7 +329,7 @@ def snake_svg(cal, phone=False):
     css, lit, flare = [], [], []
     for k, (col, row, level) in enumerate(c for c in cells if c[2]):
         x, y = spot(col, row); eat = clock[reach[col, row] - 4]
-        back = min(range(max(reach.values()) + 30, home), key=lambda j: abs(pts[j][1] - y) if phone else abs(pts[j][0] - x))
+        back = min(range(max(reach.values()) + 30, home), key=lambda j: round(abs(pts[j][1] - y) if phone else abs(pts[j][0] - x), 2))   # rounded: the same choice on every computer
         again = max(clock[back] + .1 + .05 * ((col + pad) % show if phone else 6 - row), clock[min(last, reach[col, row] + body)])   # never under the tail
         css.append(f'.d{k}{{animation-name:d{k}}}@keyframes d{k}{{0%,{pc(eat)}{{opacity:1;transform:none;fill:{LEVELS[level]}}}{pc(eat + .1)}{{opacity:1;transform:scale(1.25);fill:#fffaf0}}'
                    f'{pc(eat + .7)},{pc(again)}{{opacity:0;transform:scale(.8);fill:{LEVELS[level]}}}{pc(again + .7)},100%{{opacity:1;transform:none;fill:{LEVELS[level]}}}}}')
